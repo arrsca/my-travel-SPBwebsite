@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ТуризмПортал-Маршруты</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-container">
+            <div class="logo">
+                <img src="logo.png" alt="Логотип" class="logo-img">
+            </div>
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Главная</a></li>
+                    <li><a href="routes.html" class="nav-link active">Маршруты</a></li>
+                    <li><a href="calendar.html" class="nav-link">Календарь событий</a></li>
+                    <li><a href="contact.html" class="nav-link">Обратная связь</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2 class="section-title text-center">Маршруты</h2>
+        <p class="subtitle text-center">Исследуйте город с нашей интерактивной картой и выбирайте интересные маршруты.</p>
+
+        <div class="routes-layout">
+            <div class="map-block" id="route-map" style="height: 350px; border-radius: 28px;z-index: 5;"></div>
+            <div class="carousel-block">
+                <div class="carousel-container">
+                    <div class="carousel-slide">
+                        <div class="carousel-item active">
+                            <h3>Петроградская сторона</h3>
+                            <p>Петропавловская крепость, мечеть, особняк Кшесинской. Длительность: 2 часа, протяжённость 3.5 км.</p>
+                        </div>
+                        <div class="carousel-item">
+                            <h3>Невский проспект</h3>
+                            <p>Казанский собор, Дом Зинтера, набережная Фонтанки. Длительность: 3 часа, 4.2 км.</p>
+                        </div>
+                        <div class="carousel-item">
+                            <h3>Васильевский остров</h3>
+                            <p>Стрелка Васильевского, Кунсткамера, Ростральные колонны. Длительность: 2.5 часа, 3 км.</p>
+                        </div>
+                    </div>
+                    <button class="carousel-prev" aria-label="Назад">←</button>
+                    <button class="carousel-next" aria-label="Вперёд">→</button>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="section-subtitle">Достопримечательности</h3>
+        <div class="attractions-scroll">
+            <div class="attraction-card">
+                <img src="https://petropavlovskaia.ru/wp-content/uploads/2019/07/petropavlov-4-800x600.jpg" alt="Петропавловская крепость">
+                <div class="attraction-desc">
+                    <strong>Петропавловская крепость</strong><br>
+                    Основана в 1703 году, усыпальница Романовых, музей истории города.
+                </div>
+            </div>
+            <div class="attraction-card">
+                <img src="https://unesco.ru/wp-content/uploads/2024/12/Baltikum__St._Petersburg__Impressionen_3049_5-2048x1365.jpg" alt="Эрмитаж">
+                <div class="attraction-desc">
+                    <strong>Государственный Эрмитаж</strong><br>
+                    Один из крупнейших художественных музеев мира, более 3 млн экспонатов.
+                </div>
+            </div>
+            <div class="attraction-card">
+                <img src="https://www.spbmuzei.ru/wp-content/uploads/2020/08/soborissak-e1596989079286-1140x744.jpg" alt="Исаакиевский собор">
+                <div class="attraction-desc">
+                    <strong>Исаакиевский собор</strong><br>
+                    Колоннада с панорамным видом на город, золотое убранство интерьеров.
+                </div>
+            </div>
+            <div class="attraction-card">
+                <img src="https://www.advantour.com/russia/images/city/st-peterburg/landmarks-and-attractions/saint-petersburg-russian-museum.jpg" alt="Русский музей">
+                <div class="attraction-desc">
+                    <strong>Русский музей</strong><br>
+                    Крупнейшее собрание русского искусства от икон до авангарда.
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p>ТуризмПортал</p>
+            <p class="ft">2026г</p>
+            <p class="ft">г.Санкт-Петербург</p>
+        </div>
+        <div class="container footer-content">
+            <a href="https://vk.com/c_tourism" class="ft">VK</a>
+            <a href="https://max.ru/gopeterburg?utm_source=maxhubs.ru" class="ft">MAX</a>
+            <a href="https://docs.github.com/ru/pages" class="ft">GitHub</a>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var map = L.map('route-map').setView([59.9343, 30.3351], 13);
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>'
+            }).addTo(map);
+            L.marker([59.9343, 30.3351]).addTo(map).bindPopup('Невский проспект');
+            L.marker([59.9500, 30.3167]).addTo(map).bindPopup('Петропавловская крепость');
+            L.marker([59.9445, 30.2766]).addTo(map).bindPopup('Василеостровская стрелка');
+        });
+    </script>
+</body>
+</html>

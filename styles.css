@@ -1,0 +1,399 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: "Montserrat", sans-serif;
+    background: #ffffff;
+    color: #383838;
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+.site-header {
+    background:linear-gradient(45deg,#B1C7D7,#EAF6FF);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    flex-wrap: wrap;
+    padding: 15px 20px;
+}
+.logo {
+    display: flex;
+    justify-content:center;
+    gap: 10px;
+}
+.logo-img {
+    height: 70px;
+    width: auto;
+}
+.nav-list {
+    display: flex;
+    gap: 1rem;
+    list-style: none;
+}
+.nav-link {
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 10px;  
+    background: #ffffff;
+    color: #4E4E4E;
+    box-shadow: 0 3px 2px rgba(0,0,0,0.3);
+}
+.nav-link:hover, .nav-link.active {
+    background: #4E4E4E;
+    color: white;
+}
+.hero-banner {
+    margin: 20px 0 30px;
+}
+.banner-image {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    margin-top: -20px;
+}
+.banner-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    max-height: 500px;
+    object-fit: cover;
+}
+.banner-text {
+    position: absolute;
+    left: 30px;
+    bottom: 35px;
+    padding: 12px 24px;
+    color: white;
+}
+.city-label {
+    font-size: 1rem;
+    display: block;
+    margin-bottom: 5px;
+    opacity: 0.9;
+}
+.banner-title {
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+.news-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+.news-item {
+    display: flex;
+    gap: 1.5rem;
+    background: white;
+    border-radius: 28px;
+    padding: 1.2rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    align-items: center;
+}
+.news-content {
+    flex: 2;
+}
+.news-image {
+    flex: 1;
+}
+.news-image img {
+    width: 100%;
+    border-radius: 20px;
+    object-fit: cover;
+}
+.section-title {
+    font-size: 2.3rem;
+    margin: 2rem 0 1rem;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    text-align: center;
+}
+.text-center { text-align: center; }
+.subtitle { color: #475569; margin-bottom: 2rem;}
+
+.routes-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+.carousel-container {
+    position: relative;
+    background: #f1f5f9;
+    border-radius: 28px;
+    padding: 1rem;
+    min-height: 150px;
+}
+.carousel-slide {
+    overflow: hidden;
+}
+.carousel-item {
+    display: none;
+    text-align:center;
+}
+.carousel-item.active {
+    display: block;
+}
+.carousel-prev, .carousel-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: white;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.carousel-prev { left: 10px; }
+.carousel-next { right: 10px; }
+.attractions-scroll {
+    max-height: 400px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 1.5rem;
+}
+.attraction-card {
+    display: flex;
+    gap: 1rem;
+    background: white;
+    border-radius: 24px;
+    padding: 0.8rem;
+    align-items: center;
+}
+.attraction-card img {
+    width: 400px;
+    height: 200px;
+    border-radius: 20px;
+    object-fit: cover;
+}
+.calendar-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    margin-top: 1rem;
+}
+
+.month-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    background: white;
+    border-radius: 32px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    align-items: flex-start;
+}
+
+.month-calendar {
+    flex: 1.2;
+    min-width: 260px;
+}
+
+.month-details {
+    flex: 1;
+    background: #f8fafc;
+    border-radius: 28px;
+    padding: 1rem;
+    min-height: 280px;
+    transition: all 0.2s;
+}
+
+.month-calendar h3 {
+    text-align: center;
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    color: #0f3b5c;
+}
+
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #2c3e50;
+}
+
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    gap: 4px;
+}
+
+.calendar-days div {
+    padding: 8px 4px;
+    cursor: pointer;
+    border-radius: 40px;
+    transition: 0.1s;
+    font-size: 0.9rem;
+}
+
+.calendar-days div.event-day {
+    background-color: #ef4444;
+    color: white;
+    font-weight: bold;
+}
+
+.calendar-days div:hover {
+    background-color: #e2e8f0;
+}
+
+.event-card-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.event-card-detail img {
+    width: 100%;
+    max-height: 180px;
+    object-fit: cover;
+    border-radius: 24px;
+}
+
+.event-card-detail h4 {
+    font-size: 1.3rem;
+    color: #1e293b;
+}
+
+.event-card-detail p {
+    margin: 0.3rem 0;
+    line-height: 1.4;
+}
+
+.event-placeholder {
+    color: #64748b;
+    text-align: center;
+    padding: 2rem 0;
+}
+
+@media (max-width: 750px) {
+    .month-row {
+        flex-direction: column;
+    }
+    .month-calendar, .month-details {
+        width: 100%;
+    }
+}
+.contact-page-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 100px;
+}
+.contact-form-wrapper {
+    max-width: 700px;
+    width: 100%;
+    margin: 1rem auto;
+}
+.rounded-form {
+    background: white;
+    border-radius: 32px;
+    padding: 2rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+}
+.form-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+.form-group {
+    margin-bottom: 1.2rem;
+    width: 100%;
+}
+.form-group.half {
+    width: calc(50% - 0.5rem);
+}
+.form-group label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: 500;
+}
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-family: inherit;
+}
+textarea {
+    border-radius: 10px;
+    resize: vertical;
+}
+.submit-btn {
+    background: #ADADAD;
+    color: rgb(39, 39, 39);
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    font-size:20px;
+}
+footer{
+    display: flex;
+    flex-direction: column;
+     background: #EAF6FF;
+     height: 100px;
+     margin-top: 50px;
+     flex: 0 0 auto;
+}
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    font-size: 20px;
+    font-weight: bold;
+    padding-top:20px;
+    gap: 1rem;
+    color:rgba(0, 0, 0, 0.5);
+    flex: 1 0 auto;
+}
+.ft{
+    font-weight: 500;
+}
+a.ft{
+    font-weight: 500;
+    text-decoration: none;
+    color:#383838;
+}
+a.ft:hover{
+    font-weight: 500;
+    text-decoration: none;
+    color:#596586;
+}
+.social-share a {
+    margin-left: 1rem;
+    text-decoration: none;
+}
+@media (max-width: 800px) {
+    .routes-layout { grid-template-columns: 1fr; }
+    .news-item { flex-direction: column; text-align: center; }
+    .banner-title { font-size: 1.2rem; }
+    .form-group.half { width: 100%; }
+    .nav-list {gap: 1rem; flex-wrap: wrap; justify-content:center; }
+    .nav-link { padding: 6px 12px; font-size: 0.9rem; margin: 20px }
+    .months-container { flex-direction: column; align-items: center; }
+}

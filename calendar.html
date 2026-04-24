@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ТуризмПортал-Календарь событий</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-container">
+            <div class="logo">
+                <img src="logo.png" alt="Логотип" class="logo-img">
+            </div>
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Главная</a></li>
+                    <li><a href="routes.html" class="nav-link">Маршруты</a></li>
+                    <li><a href="calendar.html" class="nav-link active">Календарь событий</a></li>
+                    <li><a href="contact.html" class="nav-link">Обратная связь</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2 class="section-title text-center">Календарь событий</h2>
+        <p class="subtitle text-center">Здесь на календаре отмечены даты, на которые запланированны какие-либо мероприятия. Нажав на дату выделенную красным цветом, вы сможете посмотреть информацию о мероприятии</p>
+
+        <div id="calendar-vertical-container" class="calendar-vertical">
+            <!-- Сюда будут динамически добавлены три месяца (апрель, май, июнь) -->
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p>ТуризмПортал</p>
+            <p class="ft">2026г</p>
+            <p class="ft">г.Санкт-Петербург</p>
+        </div>
+        <div class="container footer-content">
+            <a href="https://vk.com/c_tourism" class="ft">VK</a>
+            <a href="https://max.ru/gopeterburg?utm_source=maxhubs.ru" class="ft">MAX</a>
+            <a href="https://docs.github.com/ru/pages" class="ft">GitHub</a>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
